@@ -2,7 +2,7 @@
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 import os
 
-PORT = 5050
+PORT = 6000
 HTML_FILE = "test.html"
 
 
