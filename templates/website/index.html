@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سایت خفن نیونی | نור 껐</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='website/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- particles background -->
+    <canvas id="bgCanvas" class="bg-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-brand">NEON<span>SITE</span></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">صفحه اصلی</a></li>
+            <li><a href="#about">درباره ما</a></li>
+            <li><a href="#projects">پروژه‌ها</a></li>
+            <li><a href="#tools">ابزارها</a></li>
+            <li><a href="#contact">تماس</a></li>
+        </ul>
+        <div class="nav-time" id="navTime">--:--:--</div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">سایت خفن نیونی</h1>
+            <p class="hero-sub">ساختن، طراحی و لذت بردن از وب مدرن</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">مشاهده پروژه‌ها</a>
+                <a href="#tools" class="btn btn-outline">ابزارهای کاربردی</a>
+            </div>
+        </div>
+        <div class="hero-glow"></div>
+    </header>
+
+    <section id="about" class="section about">
+        <div class="container">
+            <h2 class="section-title">درباره ما</h2>
+            <p class="section-desc">ما یک تیم کوچک هستیم که سایت‌ها و بازی‌های خفن و مدرن می‌سازیم. این سایت به صورت کاملی در لوکال هاست اجرا می‌شود و با پایتون Flask و جاوااسکریپت نوشته شده است.</p>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>🚀 سریع</h3>
+                    <p>بارگذاری لحظه‌ای و پاسخگویی سریع.</p>
+                </div>
+                <div class="about-card">
+                    <h3>🎨 مدرن</h3>
+                    <td>طراحی نیونی و زیبا با CSS مدرن.</td>
+                </div>
+                <div class="about-card">
+                    <h3>💡 متن‌باز</h3>
+                    <p>کد منبع کاملاً قابل دسترسی و توسعه است.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section projects">
+        <div class="container">
+            <h2 class="section-title">پروژه‌های خفن</h2>
+            <div class="projects-grid">
+                {% for project in projects %}
+                <div class="project-card">
+                    <img src="{{ project.image }}" alt="{{ project.title }}" class="project-img">
+                    <div class="project-info">
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.desc }}</p>
+                        <a href="{{ project.link }}" class="btn btn-small">بیشتر بدانید</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="section tools">
+        <div class="container">
+            <h2 class="section-title">ابزارهای کاربردی</h2>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>🔐 تولید رمز عبور</h3>
+                    <p>رمز عبور قوی و تصادفی بسازید.</p>
+                    <a href="/tools/passgen" class="btn btn-small">باز کردن ابزار</a>
+                </div>
+                <div class="tool-card">
+                    <h3>🧮 تبدیل واحدها</h3>
+                    <p>تبدیل سریع واحدهای مختلف.</p>
+                    <a href="/tools/converter" class="btn btn-small">باز کردن ابزار</a>
+                </div>
+                <div class="tool-card">
+                    <h3>🎮 بازی فضا</h3>
+                    <p>بازی شوتinja نیونی فضا.</p>
+                    <a href="/game" class="btn btn-small">شروع بازی</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title">تماس با ما</h2>
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label>نام شما</label>
+                    <input type="text" name="name" placeholder="مثلاً علی" required>
+                </div>
+                <div class="form-group">
+                    <label>ایمیل</label>
+                    <input type="email" name="email" placeholder="example@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>پیام</label>
+                    <textarea name="message" rows="4" placeholder="پیام شما..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">ارسال پیام</button>
+            </form>
+            <div id="contactMsg" class="contact-msg"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© <span id="year"></span> سایت خفن نیونی — ساخته شده با ❤️ و Flask</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='website/script.js') }}"></script>
+</body>
+</html>

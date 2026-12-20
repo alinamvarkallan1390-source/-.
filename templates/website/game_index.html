@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی فضا | سایت خفن نیونی</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='website/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .game-embed { text-align:center; padding:2rem 0; }
+        .game-embed iframe { width:100%; max-width:850px; height:700px; border:none; border-radius:20px; box-shadow:0 0 40px rgba(0,242,255,0.3); }
+        .game-note { color:var(--text-dim); margin-top:1rem; font-size:0.95rem; }
+    </style>
+</head>
+<body>
+    <canvas id="bgCanvas" class="bg-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">NEON<span>SITE</span></div>
+            <ul class="nav-links">
+                <li><a href="/">صفحه اصلی</a></li>
+            </ul>
+            <div class="nav-time" id="navTime">--:--:--</div>
+        </div>
+    </nav>
+
+    <section class="section" style="padding: 100px 0;">
+        <div class="container">
+            <h2 class="section-title" style="margin-bottom: 2rem;">🎮 بازی نیونی فضا</h2>
+            <p class="section-desc">بازیکنی فضا، دشمن‌ها رو تخریب کن و به بلاک برسی! باز کنید در Tablet جدید.</p>
+            <div class="game-embed">
+                <a href="http://localhost:5000" target="_blank" style="display:inline-block;">
+                    <button class="btn btn-primary" style="padding:1.5rem 3rem; font-size:1.3rem;">باز کردن بازی در پنجره جدید</button>
+                </a>
+                <div class="game-note">ب겐ن: http://localhost:5000</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© <span id="year"></span> سایت خفن نیونی</p>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, particles = [];
+        function resize(){ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        class Particle {
+            constructor(){ this.x=Math.random()*w; this.y=Math.random()*h; this.vx=(Math.random()-0.5)*0.5; this.vy=(Math.random()-0.5)*0.5; this.size=Math.random()*2+1; this.color = Math.random()>0.5?'#00f2ff':'#7000ff'; this.alpha=Math.random()*0.5+0.1; }
+            update(){ this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>w)this.vx*=-1; if(this.y<0||this.y>h)this.vy*=-1; }
+            draw(){ ctx.globalAlpha=this.alpha; ctx.fillStyle=this.color; ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1; }
+        }
+        for(let i=0;i<50;i++) particles.push(new Particle());
+        function animate(){ ctx.clearRect(0,0,w,h); particles.forEach(p=>{p.update();p.draw();}); requestAnimationFrame(animate); }
+        animate();
+
+        function updateTime(){ document.getElementById('navTime').textContent = new Date().toLocaleTimeString('fa-IR',{hour12:false}); }
+        setInterval(updateTime,1000); updateTime();
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

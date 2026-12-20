@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تولید رمز عبور | سایت خفن نیونی</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='website/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="bgCanvas" class="bg-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">NEON<span>SITE</span></div>
+            <ul class="nav-links">
+                <li><a href="/">صفحه اصلی</a></li>
+            </ul>
+            <div class="nav-time" id="navTime">--:--:--</div>
+        </div>
+    </nav>
+
+    <section class="section" style="padding: 120px 0 60px 0;">
+        <div class="container">
+            <h2 class="section-title" style="margin-bottom: 2rem;">🔐 تولید رمز عبور</h2>
+            <div class="tool-card" style="max-width: 500px; margin: 0 auto;">
+                <label style="display:block; margin-bottom:0.5rem; font-weight:700;">طول رمز:</label>
+                <input type="number" id="passLen" value="12" min="4" max="64" style="width:80px; padding:0.5rem; margin-bottom:1rem;">
+                <button onclick="genPass()" class="btn btn-primary" style="width:100%; margin-bottom:1rem;">تولید رمز</button>
+                <div style="font-size:1.5rem; font-weight:bold; color:var(--neon-cyan); margin-bottom:1rem; word-break:break-all;" id="passResult">----</div>
+                <div style="display:flex; gap:0.5rem;">
+                    <input type="text" id="passCopy" readonly style="flex:1; padding:0.8rem; background:rgba(0,0,0,0.3); border:1px solid var(--glass-border); border-radius:8px; color:var(--text-main);">
+                    <button onclick="copyPass()" style="padding:0.8rem 1.2rem; background:var(--neon-cyan); color:#000; border-radius:8px; font-weight:700;">کپی</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© <span id="year"></span> سایت خفن نیونی</p>
+        </div>
+    </footer>
+
+    <script>
+        // particles background
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, particles = [];
+        function resize(){ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        class Particle {
+            constructor(){ this.x=Math.random()*w; this.y=Math.random()*h; this.vx=(Math.random()-0.5)*0.5; this.vy=(Math.random()-0.5)*0.5; this.size=Math.random()*2+1; this.color = Math.random()>0.5?'#00f2ff':'#7000ff'; this.alpha=Math.random()*0.5+0.1; }
+            update(){ this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>w)this.vx*=-1; if(this.y<0||this.y>h)this.vy*=-1; }
+            draw(){ ctx.globalAlpha=this.alpha; ctx.fillStyle=this.color; ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1; }
+        }
+        for(let i=0;i<50;i++) particles.push(new Particle());
+        function animate(){ ctx.clearRect(0,0,w,h); particles.forEach(p=>{p.update();p.draw();}); requestAnimationFrame(animate); }
+        animate();
+
+        function updateTime(){ document.getElementById('navTime').textContent = new Date().toLocaleTimeString('fa-IR',{hour12:false}); }
+        setInterval(updateTime,1000); updateTime();
+
+        function genPass(){
+            const len = parseInt(document.getElementById('passLen').value)||12;
+            const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+            let pwd='';
+            for(let i=0;i<len;i++) pwd+=chars.charAt(Math.floor(Math.random()*chars.length));
+            document.getElementById('passResult').textContent=pwd;
+            document.getElementById('passCopy').value=pwd;
+        }
+        function copyPass(){
+            const el=document.getElementById('passCopy'); el.select(); document.execCommand('copy'); alert('کپی شد!');
+        }
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
