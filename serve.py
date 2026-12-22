@@ -1,9 +1,9 @@
-"""Simple HTTP server to serve test.html on port 5050."""
+"""Simple HTTP server to serve index.html on port 6000."""
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 import os
 
 PORT = 6000
-HTML_FILE = "test.html"
+HTML_FILE = "index.html"
 
 
 class MyHandler(SimpleHTTPRequestHandler):
